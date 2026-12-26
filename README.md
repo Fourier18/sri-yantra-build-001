@@ -10,13 +10,13 @@ A phone game that teaches you to draw the Sri Yantra (Sri Chakra) in the traditi
 
 1. Tap the glowing centre. The vertical axis and a circle appear as reference guides only.
 2. Drag each of the nine lines onto its dashed guide, or use **Up** and **Down**, then **Place line**. Each line shows its traditional mark on the diameter's 48 parts.
-3. Join the ends of each line to its tip point. Five triangles point down (Shakti) and four point up (Shiva).
+3. Join the ends of each line to its tip point: drag the tip up or down and let go, or press **Join here**. Five triangles point down (Shakti) and four point up (Shiva).
 4. Tap the five glowing rings of the 43 small triangles: 14, 10, 10, 8 and 1.
 5. Tap the dashed petals to open the lotus of eight petals, then the lotus of sixteen.
 6. Draw the three circles: tap when the moving circle meets the dashed one, or press **Draw now**.
 7. Draw the three lines of the bhupura, the earth square, the same way.
-8. Open the four gates of the bhupura.
-9. Place the bindu last, at the centre of the smallest triangle.
+8. Open the four gates of the bhupura: tap each glowing gate, or press its **Open** button.
+9. Place the bindu last: tap the centre of the smallest triangle, or press **Place the bindu**.
 
 ### Part 2: The worship journey
 
