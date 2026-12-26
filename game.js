@@ -11,8 +11,15 @@
   const SKEY = 'sriyantra.settings.v1', PKEY = 'sriyantra.progress.v1';
   function readJSON(k) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage may be off */ } }
-  const settings = Object.assign({ music: true, sound: true, vibration: true, reduced: false }, readJSON(SKEY) || {});
-  delete settings.theme;
+  // Saved data is only trusted after it is checked: known keys, right types, sensible ranges. Anything else falls back to defaults.
+  const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  function cleanSettings(d) {
+    const out = { music: true, sound: true, vibration: true, reduced: false };
+    if (isObj(d)) for (const k of Object.keys(out)) if (own(d, k) && typeof d[k] === 'boolean') out[k] = d[k];
+    return out;
+  }
+  const settings = cleanSettings(readJSON(SKEY));
   function saveSettings() { writeJSON(SKEY, settings); }
   const theme = THEME;
   function applyTheme() {
@@ -61,8 +68,20 @@
 
   // ---------- State ----------
   const fresh = () => ({ step: 0, sub: 0, exact: 0, tries: 0, drawn: false, journeyDone: false });
-  let prog = Object.assign(fresh(), readJSON(PKEY) || {});
-  if (!(prog.step >= 0 && prog.step <= STEPS.length)) prog = fresh();
+  const isInt = (v, lo, hi) => typeof v === 'number' && Number.isInteger(v) && v >= lo && v <= hi;
+  function cleanProg(d) {
+    const out = fresh();
+    if (!isObj(d) || !own(d, 'step') || !isInt(d.step, 0, STEPS.length)) return out;
+    out.step = d.step;
+    const n = out.step < STEPS.length ? STEPS[out.step].n : 1;
+    if (own(d, 'sub') && isInt(d.sub, 0, n - 1)) out.sub = d.sub;
+    if (own(d, 'exact') && isInt(d.exact, 0, 1e6)) out.exact = d.exact;
+    if (own(d, 'tries') && isInt(d.tries, 0, 1e6)) out.tries = d.tries;
+    out.drawn = own(d, 'drawn') && d.drawn === true && out.step === STEPS.length;
+    out.journeyDone = own(d, 'journeyDone') && d.journeyDone === true && out.drawn;
+    return out;
+  }
+  let prog = cleanProg(readJSON(PKEY));
   function saveProg() { writeJSON(PKEY, prog); }
   let mode = 'home';          // home | draw | done | journey
   let jStep = 0;              // journey enclosure 0..8
@@ -599,6 +618,15 @@
     el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
   }
+  // Instruction text may contain <b>...</b> for emphasis. It is never parsed as HTML: every piece goes in as plain text.
+  function setRich(el, str) {
+    String(str).split(/(<b>|<\/b>)/).reduce((bold, part) => {
+      if (part === '<b>') return true;
+      if (part === '</b>') return false;
+      if (part) el.appendChild(bold ? h('b', '', part) : document.createTextNode(part));
+      return bold;
+    }, false);
+  }
   function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function btn(label, sub, fn, cls) {
     const b = h('button', 'btn' + (cls ? ' ' + cls : ''));
@@ -720,12 +748,12 @@
 
   const ui = {
     refresh() {
-      root.innerHTML = '';
+      root.replaceChildren();
       if (mode === 'home') { this.home(); layout(); return; }
       root.appendChild(topBar());
       const card = h('div', 'card');
       if (mode === 'journey') { const jc = journeyCard(); while (jc.firstChild) card.appendChild(jc.firstChild); }
-      else card.innerHTML = instruction();
+      else setRich(card, instruction());
       root.appendChild(card);
       root.appendChild(h('div', 'toast'));
       if (mode === 'done') {
@@ -768,7 +796,7 @@
         SY.AVARANAS.forEach(a => { const li = h('li'); li.appendChild(h('span', 'k', a.shape)); li.appendChild(document.createTextNode(a.name + ': ' + a.meaning.toLowerCase() + '. Presided over by ' + a.ruler + '.')); ol.appendChild(li); });
         sh.appendChild(ol);
         sh.appendChild(h('h3', '', 'Sources'));
-        SY.SOURCES.forEach(([t, u]) => { const pp = h('p'); const a = h('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; pp.appendChild(a); sh.appendChild(pp); });
+        SY.SOURCES.forEach(([t, u]) => { const pp = h('p'); const a = h('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; pp.appendChild(a); sh.appendChild(pp); });
       });
     },
     settings() {
@@ -806,7 +834,7 @@
     const hot = window.claude && window.claude.hot;
     if (hot) {
       hot.snapshot(() => ({ prog }));
-      const restore = d => { if (d && d.prog && typeof d.prog.step === 'number') { prog = Object.assign(fresh(), d.prog); saveProg(); ui.refresh(); } };
+      const restore = d => { if (isObj(d) && isObj(d.prog) && isInt(d.prog.step, 0, STEPS.length)) { prog = cleanProg(d.prog); saveProg(); ui.refresh(); } };
       if (hot.ready) hot.ready(restore); else restore(hot.data);
     }
   } catch (e) { /* not in the Claude viewer */ }

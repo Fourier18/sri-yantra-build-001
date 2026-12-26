@@ -2,7 +2,13 @@
 
 A phone game that teaches you to draw the Sri Yantra (Sri Chakra) in the traditional order, then walk its nine enclosures (the navavarana) from the outside in, as in worship.
 
-**Play it:** [Sri Yantra](https://claude.ai/artifact/1y2AXuPCkBXAfhSuz5ZBw7) (private; it opens when you're signed in to Claude).
+**Get the game:** [fourier18.github.io/sri-yantra-build-001](https://fourier18.github.io/sri-yantra-build-001/), with a Play button and install steps for Android and iPhone/iPad. Once installed it works offline.
+
+**Play in the browser:** [app.html](https://fourier18.github.io/sri-yantra-build-001/app.html)
+
+## Privacy
+
+No user information is retained. The game has no accounts, ads, analytics, trackers or cookies, and sends nothing over the internet. Progress and settings are saved only on your own device. A strict Content-Security-Policy stops the pages from loading code from anywhere else. GitHub Pages, which hosts the site, keeps its own visitor logs (see the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
 
 ## How to play
 
@@ -34,8 +40,20 @@ Needs [Node.js](https://nodejs.org/). From the repo folder:
 node build.js
 ```
 
-Then open `dist/index.html` in a browser. It's a single file with no other dependencies.
+That writes two things:
+
+- `dist/index.html`: the whole game in one file. Open it in a browser.
+- `docs/`: the GitHub Pages site (install page, installable offline app, service worker). Serve it from any web server.
+
+### Security tests
+
+```
+npm install
+npm test
+```
+
+`tests/static.mjs` checks the code and the built site: no unsafe HTML writes, no eval, no network calls, nothing loaded from other sites, a strict Content-Security-Policy, saved data checked before use, and no secrets in the repo. `tests/browser.mjs` runs the site in headless Chrome at phone sizes: every request stays on the site, injected code is blocked, tampered saves can't inject or break the game, the app is installable and plays offline.
 
 ## Credits
 
-Triangle geometry adapted from [Sri Yantra: mathematical construction](https://texample.net/sri-yantra/) on texample.net (CC BY-SA 4.0).
+Triangle geometry adapted from [Sri Yantra: mathematical construction](https://texample.net/sri-yantra/) on texample.net (CC BY-SA 4.0). Font: [Fredoka](https://github.com/hafontia/Fredoka-One) (SIL Open Font License, included in `fonts/`).

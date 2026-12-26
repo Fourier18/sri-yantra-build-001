@@ -1,0 +1,71 @@
+/* Sri Yantra install page. The game's own colours: temple night, marigold and vermilion. */
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/fredoka-latin-wght.woff2") format("woff2"); }
+:root {
+  --bg: #120a2a; --panel: #1d1240; --border: #3b2a6e; --control: #7a62c4;
+  --text: #fff6e3; --dim: #c9b8ec; --accent: #ffb627; --on-accent: #2a1200; --gold: #ffd166;
+  --pink: #ff4f9a; --teal: #1fd1a5; --blue: #3a86ff; --violet: #8f5bff; --vermilion: #ff5a4e;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-width: 300px; font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.5;
+  background:
+    radial-gradient(50rem 34rem at 50% -12rem, rgba(143, 91, 255, 0.38), transparent 70%),
+    radial-gradient(24rem 16rem at 50% 4rem, rgba(255, 209, 102, 0.12), transparent 70%),
+    radial-gradient(40rem 30rem at 110% 30rem, rgba(255, 79, 154, 0.14), transparent 70%),
+    radial-gradient(40rem 30rem at -10% 60rem, rgba(58, 134, 255, 0.14), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat; }
+main { max-width: 640px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)); }
+a { color: var(--gold); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { line-height: 1.15; margin: 0 0 10px; }
+h1 { font-size: clamp(36px, 11vw, 54px); font-weight: 700; letter-spacing: 0.5px;
+  background: linear-gradient(90deg, var(--gold), var(--accent) 35%, var(--pink) 70%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { font-size: 23px; font-weight: 600; color: var(--gold); }
+p { margin: 0 0 12px; }
+b { font-weight: 600; }
+
+.hero { text-align: center; padding: 8px 0 18px; }
+.hero-icon { width: 152px; height: 152px; border-radius: 34px; display: block; margin: 0 auto 14px;
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.6), 0 12px 50px rgba(255, 182, 39, 0.35), 0 0 90px rgba(143, 91, 255, 0.35); }
+.tagline { font-size: 19px; color: var(--text); max-width: 34ch; margin: 0 auto 18px; }
+
+.btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; padding: 10px 18px;
+  border-radius: 16px; border: 2px solid var(--control); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; font-size: 17px;
+  text-decoration: none; text-align: center; line-height: 1.2; cursor: pointer; overflow-wrap: anywhere; }
+.btn:active { transform: translateY(1px); filter: brightness(1.08); }
+.btn .sub { font-size: 14px; font-weight: 400; opacity: 0.9; }
+.btn-primary { background: linear-gradient(180deg, #ffc548, var(--accent)); border-color: #ffd98a; color: var(--on-accent); box-shadow: 0 8px 26px rgba(255, 182, 39, 0.35); }
+.btn-big { width: 100%; max-width: 420px; min-height: 66px; font-size: 22px; margin: 4px auto 12px; display: flex; }
+.btn[hidden] { display: none; }
+.jump { display: flex; gap: 10px; justify-content: center; max-width: 420px; margin: 0 auto; }
+.jump .btn { flex: 1 1 0; min-width: 0; font-size: 16px; }
+
+.badges { list-style: none; padding: 0; margin: 16px auto 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 440px; }
+.badges li { padding: 4px 12px; border-radius: 999px; font-size: 15px; font-weight: 500; border: 1.5px solid; }
+.badges li:nth-child(1) { border-color: var(--gold); color: var(--gold); }
+.badges li:nth-child(2) { border-color: var(--teal); color: var(--teal); }
+.badges li:nth-child(3) { border-color: var(--pink); color: #ff8fbf; }
+.badges li:nth-child(4) { border-color: #6aa6ff; color: #9cc3ff; }
+.badges li:nth-child(5) { border-color: #b08cff; color: #cdb6ff; }
+
+.card { background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 18px 8px; margin: 0 0 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.card:target { border-color: var(--accent); }
+.note { color: var(--dim); font-style: italic; }
+.small { font-size: 15px; color: var(--dim); }
+.big { font-size: 19px; }
+ol, ul { margin: 0 0 12px; padding-left: 24px; }
+li { margin: 0 0 6px; }
+.steps li::marker, .howto li::marker { color: var(--accent); font-weight: 700; }
+.howto { font-size: 18px; }
+.checks { list-style: none; padding-left: 0; }
+.checks li { position: relative; padding-left: 30px; }
+.checks li::before { content: ""; position: absolute; left: 4px; top: 0.45em; width: 14px; height: 8px; border-left: 3px solid var(--teal); border-bottom: 3px solid var(--teal); transform: rotate(-45deg); }
+details { margin: 4px 0 12px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 8px 0; min-height: 44px; }
+.sources li { font-size: 15px; }
+.footer { text-align: center; color: var(--dim); font-size: 14px; margin-top: 6px; }
+@media (max-width: 360px) { body { font-size: 16px; } .jump { flex-direction: column; } .card { padding: 16px 14px 6px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
